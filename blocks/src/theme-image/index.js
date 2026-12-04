@@ -20,7 +20,7 @@ import {
 	TextControl,
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { useState, useEffect, useRef } from '@wordpress/element';
+import { useState, useEffect } from '@wordpress/element';
 import { image, caption as captionIcon } from '@wordpress/icons';
 
 /**
@@ -52,7 +52,7 @@ function Edit({ attributes, setAttributes }) {
 	} = attributes;
 	const [svgContent, setSvgContent] = useState(null);
 	const [isEditingLink, setIsEditingLink] = useState(false);
-	const blockRef = useRef();
+	const [popoverAnchor, setPopoverAnchor] = useState(null);
 
 	// Optional chaining alone would still throw a ReferenceError for a
 	// missing global, so read it off window.
@@ -125,7 +125,7 @@ function Edit({ attributes, setAttributes }) {
 	}, [inlineSVG, imagePath, imageUrl]);
 
 	const blockProps = useBlockProps({
-		ref: blockRef,
+		ref: setPopoverAnchor,
 		className: inlineSVG ? 'has-inline-svg' : '',
 	});
 
@@ -277,7 +277,7 @@ function Edit({ attributes, setAttributes }) {
 				<Popover
 					placement="bottom"
 					onClose={() => setIsEditingLink(false)}
-					anchor={blockRef.current}
+					anchor={popoverAnchor}
 				>
 					<LinkControl
 						value={{
