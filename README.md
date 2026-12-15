@@ -103,7 +103,7 @@ composer install
 npm run env:start
 ```
 
-`env:start` brings up WordPress 7.1 (PHP 8.4) at http://localhost:8970 with the plugin active. Log in at `/wp-admin` as `admin` / `password`.
+`env:start` brings up WordPress 7.2 (PHP 8.4) at http://localhost:8970 with the plugin active. Log in at `/wp-admin` as `admin` / `password`.
 
 The seed (`.dev/seed.php`, rerun with `npm run env:seed`) activates Twenty Twenty-Five, sets pretty permalinks, and makes a "Theme Image Block demo" page the front page. It shows variations and `srcset`, a style, inline SVG, omitted alt text, a link, both caption sources, and block supports. The images come from `.dev/mu-plugins/theme-image-block-demo.php`, which registers two Twenty Twenty-Five files plus the e2e fixture images that `.wp-env.json` mounts at `twentytwentyfive/theme-image-block-demo/`.
 
