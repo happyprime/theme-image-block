@@ -79,7 +79,7 @@ test.describe( 'Editor preview', () => {
 		await editor.clickBlockToolbarButton( 'Add caption' );
 		await expect( block.locator( 'figcaption' ) ).toBeVisible();
 
-		// Reported, not failed: WordPress 7.1 component deprecations are
+		// Reported, not failed: WordPress 7.2 component deprecations are
 		// findings for the plugin's next release.
 		for ( const warning of deprecations ) {
 			test.info().annotations.push( { type: 'deprecation', description: warning } );
